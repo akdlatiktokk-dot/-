@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mozai P2P">
+<title>Mozai P2P v3.7 Full App</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23141416'/%3E%3Cpath d='M35 28c0-5 5-8 5-13M50 26c0-5 5-8 5-13M65 28c0-5 5-8 5-13' stroke='%2385858c' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M28 42h44v26a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14V42z' fill='%23ededed'/%3E%3Cpath d='M72 48h8a8 8 0 0 1 0 16h-8M28 52l-12-8v14l12 4' stroke='%23ededed' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='43' y='34' width='14' height='5' rx='2' fill='%23ededed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=380">
+<script src="https://cdn.jsdelivr.net/npm/gun@0.2020.1240/gun.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'})
+      .then(function(reg) { reg.update().catch(function() {}); })
+      .catch(function(err) { console.warn('Mozai Service Worker registration failed', err); });
+  });
+}
+</script>
+</head>
+<body>
+
+<div id="s1" class="scr">
+  <div class="hdr">
+    <div class="hdr-l">
+      <svg width="26" height="26" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#232328"/><path d="M36 28c0-5 5-8 5-13M50 26c0-5 5-8 5-13M64 28c0-5 5-8 5-13" stroke="#85858c" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M28 42h44v26a14 14 0 0 1-14 14H42a14 14 0 0 1-14-14V42z" fill="#ededed"/><path d="M72 48h8a8 8 0 0 1 0 16h-8M28 52l-12-8v14l12 4" stroke="#ededed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="43" y="34" width="14" height="5" rx="2" fill="#ededed"/></svg>
+      <span class="title">Mozai P2P</span>
+      <span class="tag">v3.7 • Full P2P</span>
+    </div>
+    <div class="hdr-r">
+      <button type="button" class="btn" onclick="openQr()" title="Мой QR-код"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zm4.5 0H20v2h-1.5zm-4.5 4.5h2V20h-2zm4 0h2.5V21H18z"/></svg></button>
+      <button type="button" class="btn" onclick="openRoomModal()" title="Закрытая комната"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></button>
+      <button type="button" class="btn" onclick="openContactModal()" title="Новый контакт"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5"/><path d="M3.5 19.5a6 6 0 0 1 12 0"/><path d="M19 8v6"/><path d="M16 11h6"/></svg></button>
+      <button type="button" class="btn" onclick="openModal()" title="Новый чат"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+      <button type="button" class="btn" onclick="nav('s3',1)" title="Настройки"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button>
+    </div>
+  </div>
+  <div class="tabs" id="folderTabs">
+    <div class="tab act" onclick="setTab('all',this)">Все</div>
+    <div class="tab" onclick="setTab('dm',this)">Личные</div>
+    <div class="tab" onclick="setTab('group',this)">Группы</div>
+    <div class="tab" onclick="setTab('unread',this)">Непрочитанные</div>
+  </div>
+  <div id="netBannerWrap" class="net-banner-wrap" style="display:none"><span id="netBanner" class="net-banner-txt" role="status"></span><button type="button" id="retryOutboxBtn" class="net-retry-btn" onclick="manualRetryOutbox()" title="Повторить отправку очереди">↻</button></div>
+  <div class="srch" style="display:flex;gap:6px;align-items:center"><input id="q" placeholder="Поиск по всем чатам, сообщениям и файлам..." oninput="drawChats()"><button type="button" class="btn" id="clearSrchBtn" style="display:none" onclick="$('q').value='';drawChats()" title="Очистить поиск">✕</button></div>
+  <div id="mosiLookupBox" style="padding:0 12px 6px"></div>
+<div class="list" id="clist"></div>
+  <nav class="mz37-bnav" aria-label="Навигация Mozai P2P">
+    <button type="button" class="mz37-bnav-btn act" data-tab="chats" onclick="switchPrimaryTab('chats')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><small>Чаты</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="contacts" onclick="switchPrimaryTab('contacts')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><small>Контакты</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="settings" onclick="switchPrimaryTab('settings')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><small>Настройки</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="profile" onclick="switchPrimaryTab('profile')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><small>Профиль</small></button>
+  </nav>
+</div>
+
+<div id="s4" class="scr hid-r">
+  <div class="hdr">
+    <div class="hdr-l">
+      <span class="title">Контакты P2P</span>
+      <span class="tag" id="contactsCountTag">0</span>
+    </div>
+    <div class="hdr-r">
+      <button type="button" class="btn" onclick="openQr()" title="Мой QR-код"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zm4.5 0H20v2h-1.5zm-4.5 4.5h2V20h-2zm4 0h2.5V21H18z"/></svg></button>
+      <button type="button" class="btn" onclick="openContactModal()" title="Добавить контакт"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+    </div>
+  </div>
+  <div class="srch" style="display:flex;gap:6px;align-items:center">
+    <input id="contactSearchInp" placeholder="Поиск по @username, имени, ключу или заметке..." oninput="drawContacts()" style="flex:1">
+    <button type="button" class="btn" id="clearContactSearchBtn" onclick="clearContactSearch()" title="Очистить поиск" style="display:none">✕</button>
+  </div>
+  <div class="mz37-c-actions">
+    <button type="button" class="m-btn ok" style="flex:1" onclick="openContactModal()">＋ По @username / ссылке</button>
+    <button type="button" class="m-btn" style="flex:1" onclick="startContactScan()">📷 Сканер QR</button>
+    <input type="file" id="contactQrFileInp" accept="image/*" style="display:none" onchange="decodeContactQrFile(this)">
+    <button type="button" class="m-btn" style="flex:1" onclick="$('contactQrFileInp').click()">🖼️ QR из фото</button>
+  </div>
+  <div id="contactScanBox" style="display:none;padding:0 14px 8px">
+    <video id="contactScanVid" style="width:100%;max-height:220px;border-radius:14px;background:#000" playsinline></video>
+    <button type="button" class="m-btn del" style="width:100%;margin-top:6px" onclick="stopContactScan()">Остановить камеру</button>
+  </div>
+  <div class="scroll" id="contactsList"></div>
+  <nav class="mz37-bnav" aria-label="Навигация Mozai P2P">
+    <button type="button" class="mz37-bnav-btn" data-tab="chats" onclick="switchPrimaryTab('chats')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><small>Чаты</small></button>
+    <button type="button" class="mz37-bnav-btn act" data-tab="contacts" onclick="switchPrimaryTab('contacts')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><small>Контакты</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="settings" onclick="switchPrimaryTab('settings')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><small>Настройки</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="profile" onclick="switchPrimaryTab('profile')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><small>Профиль</small></button>
+  </nav>
+</div>
+
+<div id="s5" class="scr hid-r">
+  <div class="hdr">
+    <div class="hdr-l">
+      <span class="title">Профиль P2P</span>
+      <span class="tag">ECDH P-256</span>
+    </div>
+    <div class="hdr-r">
+      <button type="button" class="btn" onclick="openQr()" title="Мой QR-код"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><path d="M14 14h2.5v2.5H14zm4.5 0H20v2h-1.5zm-4.5 4.5h2V20h-2zm4 0h2.5V21H18z"/></svg></button>
+      <button type="button" class="btn" onclick="switchPrimaryTab('settings')" title="Все настройки"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button>
+    </div>
+  </div>
+  <div class="scroll" style="padding:14px">
+    <div class="box" style="text-align:center">
+      <div class="ava" id="s5AvaPreview" style="width:74px;height:74px;font-size:30px;margin:0 auto 10px;overflow:hidden">🫖</div>
+      <div style="font-size:19px;font-weight:700" id="s5DisplayName">Профиль Mozai</div>
+      <div class="sub-t" id="s5HandleLine" style="margin-top:4px"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px">
+        <button type="button" class="m-btn ok" onclick="openQr()">⊞ Показать QR-код</button>
+        <button type="button" class="m-btn" onclick="copyInvite(this)">📋 Копировать ссылку</button>
+      </div>
+    </div>
+
+    <div class="sec">Идентичность и «О себе»</div>
+    <div class="box">
+      <div class="lbl"><span>Отображаемое имя</span></div>
+      <input class="modal-in" id="s5NameInp" placeholder="Ваше имя" maxlength="32" style="margin-bottom:10px" oninput="syncProfileNameFromS5(this.value)">
+      <div class="lbl"><span>Ваш @username</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input class="modal-in" id="s5UserInp" placeholder="@username">
+        <button type="button" class="m-btn ok" onclick="saveProfileHandleFromS5()">Сохранить</button>
+      </div>
+      <div class="lbl"><span>О себе (статус в P2P-профиле)</span></div>
+      <textarea class="modal-in" id="s5BioInp" rows="2" maxlength="160" placeholder="Статус или заметка профиля..." style="margin-bottom:10px;resize:vertical" oninput="saveProfileBio(this.value)"></textarea>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="m-btn" style="padding:6px 10px;font-size:12px" onclick="$('avaInp').click()">📷 Фото</button>
+        <button type="button" class="m-btn" style="padding:6px 10px;font-size:12px" onclick="cycleProfileEmoji()">🎭 Эмодзи</button>
+        <button type="button" class="m-btn" style="padding:6px 10px;font-size:12px" onclick="clearProfileAvatar()">Сброс</button>
+      </div>
+    </div>
+
+    <div class="sec">Криптографический отпечаток (Safety Number)</div>
+    <div class="box">
+      <div class="lbl"><span>Публичный ключ / ID узла</span><span class="tag" id="s5KeyTag"></span></div>
+      <div class="sub-t" style="margin-bottom:6px">Отпечаток вашего ключа ECDH P-256 (сверьте его с собеседниками):</div>
+      <div class="tag" id="s5MyFingerprint" style="display:block;padding:8px;font-size:12px;word-break:break-all;margin-bottom:10px"></div>
+      <button type="button" class="m-btn ok" style="width:100%" onclick="rotateIdentityKey()">🔄 Сменить ключ E2E и обновить отпечаток</button>
+    </div>
+  </div>
+  <nav class="mz37-bnav" aria-label="Навигация Mozai P2P">
+    <button type="button" class="mz37-bnav-btn" data-tab="chats" onclick="switchPrimaryTab('chats')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><small>Чаты</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="contacts" onclick="switchPrimaryTab('contacts')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><small>Контакты</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="settings" onclick="switchPrimaryTab('settings')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><small>Настройки</small></button>
+    <button type="button" class="mz37-bnav-btn act" data-tab="profile" onclick="switchPrimaryTab('profile')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><small>Профиль</small></button>
+  </nav>
+</div>
+
+<div id="s2" class="scr hid-r">
+  <div class="hdr">
+    <div class="hdr-l">
+      <button type="button" class="btn" onclick="nav('s2',0)">←</button>
+      <div class="ava ava-s" id="dAva"></div>
+      <div style="min-width:0"><div class="name" id="dName"></div><div class="time" id="dStat">🔒 P2P канал</div></div>
+    </div>
+    <div class="hdr-r">
+      <button type="button" class="btn" id="audioCallBtn" onclick="startCall(false)" title="Аудиозвонок"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.4 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9Z"/></svg></button>
+      <button type="button" class="btn" id="videoCallBtn" onclick="startCall(true)" title="Видеозвонок"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="13.5" height="11" rx="2.2"/><path d="m16.5 10.5 4.5-2.5v8l-4.5-2.5"/></svg></button>
+      <button type="button" class="btn" id="pinBtn" onclick="togglePin()" title="Закрепить чат сверху"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.8V4h6v6.8l2.4 2.4a1 1 0 0 1-.7 1.7H7.3a1 1 0 0 1-.7-1.7L9 10.8Z"/></svg></button>
+      <button type="button" class="btn" onclick="burnChat()" title="Сжечь для всех"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.5 3.3-1.8 5.2-1.8 7.5 0 1.4 1 2.5 2.3 2.5 1.5 0 2.5-1.2 2.5-2.7 0-1.3-.5-2.5-1.2-3.5 3.2 1.5 5.2 4.5 5.2 8a7 7 0 0 1-14 0c0-3.5 2.2-6.8 5.3-8.8Z"/></svg></button>
+    </div>
+  </div>
+  <div class="pin-msg" id="pinMsgBar" onclick="jumpToPinned()">
+    <div class="pin-msg-info">
+      <div class="pin-msg-t">📌 Закреплённое сообщение</div>
+      <div class="pin-msg-s" id="pinMsgTxt"></div>
+    </div>
+    <button type="button" class="btn" onclick="event.stopPropagation();unpinMsg()">✕</button>
+  </div>
+  <div class="msgs" id="mlist"></div>
+  <div class="rep-bar" id="repBar">
+    <div class="rep-info">
+      <div class="rep-t" id="repWho">Ответ</div>
+      <div class="rep-s" id="repTxt"></div>
+    </div>
+    <button type="button" class="btn" onclick="cancelReply()">✕</button>
+  </div>
+  <div class="quick-tpl-bar" id="quickTplBar">
+    <button type="button" class="tpl-pill" onclick="applyQuickTemplate('Ок, принял!')">Ок, принял!</button>
+    <button type="button" class="tpl-pill" onclick="applyQuickTemplate('Перезвоню через пару минут')">Перезвоню</button>
+    <button type="button" class="tpl-pill" onclick="applyQuickTemplate('Напиши, как будешь на месте')">Как будешь на месте</button>
+    <button type="button" class="tpl-pill" onclick="addCustomTemplatePrompt()">＋ Фраза</button>
+  </div>
+  <div class="msg-counter" id="msgCounter" style="display:none">0 / 20000</div>
+  <div class="bar">
+    <input type="file" id="imgInp" accept="image/*" style="display:none" onchange="sendImage(this)">
+    <input type="file" id="fileInp" style="display:none" onchange="sendAttachedFile(this)">
+    <button type="button" class="btn" id="imgBtn" onclick="document.getElementById('imgInp').click()" title="Прикрепить фото"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.4"/><path d="m20.5 15.5-4.6-4.6L7.5 19.5"/></svg></button>
+    <button type="button" class="btn" id="attachBtn" onclick="document.getElementById('fileInp').click()" title="Отправить файл (до 1 МБ)"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.8 8.8a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+    <button type="button" class="btn" id="micBtn" onclick="voiceToggle()" title="Голосовое сообщение"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg></button>
+    <button type="button" class="btn" id="circBtn" onclick="circStart()" title="Видеосообщение"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.2 9.8h4.2a1.2 1.2 0 0 1 1.2 1.2v2a1.2 1.2 0 0 1-1.2 1.2H9.2A1.2 1.2 0 0 1 8 13v-2a1.2 1.2 0 0 1 1.2-1.2Z"/><path d="m14.6 11.2 2.9-1.6v4.8l-2.9-1.6"/></svg></button>
+    <input id="minp" placeholder="Сообщение..." oninput="onType();updateMsgCounter()" onkeypress="if(event.key==='Enter')send()">
+    <button type="button" class="send" id="sendBtn" onclick="send()" title="Отправить"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5"/><path d="m21 3-6.5 18-4-7.5-7.5-4L21 3Z"/></svg></button>
+  </div>
+</div>
+
+<div id="s3" class="scr hid-r">
+  <div class="hdr"><div class="hdr-l"><button type="button" class="btn" onclick="nav('s3',0)">←</button><span class="title">Настройки Mozai v3.7</span></div></div>
+  <div class="scroll">
+    <div class="sec">Установка приложения</div>
+    <div class="box" id="installBox">
+      <div class="lbl"><span>Значок Mozai на главном экране</span><span class="tag" id="installState">Доступно</span></div>
+      <button class="m-btn ok" id="installBtn" type="button" style="width:100%;margin-bottom:8px" onclick="installMozai()">📲 Установить Mozai</button>
+      <div class="sub-t" id="installHelp">Нажмите, чтобы установить приложение. Если окно установки не появится, откройте меню Chrome ⋮ и выберите «Установить приложение» или «Добавить на главный экран».</div>
+    </div>
+
+    <div class="sec">Профиль, аватар и QR-подключение</div>
+    <div class="box">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div class="ava" id="profileAvaPreview" style="width:54px;height:54px;font-size:22px;overflow:hidden">🫖</div>
+        <div style="flex:1;min-width:0">
+          <div class="lbl" style="margin-bottom:4px"><span id="profileNamePreview" style="font-weight:700">Профиль Mozai</span><span class="tag" id="myKey"></span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <input type="file" id="avaInp" accept="image/*" style="display:none" onchange="uploadProfileAvatar(this)">
+            <button type="button" class="m-btn" style="padding:6px 10px;font-size:12px" onclick="$('avaInp').click()">📷 Фото аватара</button>
+            <button type="button" class="m-btn" style="padding:6px 10px;font-size:12px" onclick="cycleProfileEmoji()">🎭 Эмодзи</button>
+            <button type="button" class="m-btn" style="padding:6px 10px;font-size:12px" onclick="clearProfileAvatar()">Сброс</button>
+          </div>
+        </div>
+      </div>
+      <div class="lbl"><span>Отображаемое имя</span></div>
+      <input class="modal-in" id="displayNameInp" placeholder="Имя (необязательно)" maxlength="32" style="margin-bottom:8px">
+      <div class="lbl"><span>Ваш @username</span></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <input class="modal-in" id="unameInp" placeholder="@username">
+        <button type="button" class="m-btn ok" onclick="saveUser(this)">ОК</button>
+      </div>
+      <button type="button" class="m-btn" style="width:100%" onclick="openQr()">🫖 Показать мой QR-код для друга</button>
+    </div>
+
+    <div class="sec">Оформление (Telegram)</div>
+    <div class="box">
+      <div class="lbl"><span>Размер текста</span><span id="v1">16</span></div>
+      <input id="rFs" type="range" min="13" max="21" value="16" oninput="setCss('--fs',this.value+'px','v1',this.value)">
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Скругление сообщений</span><span id="v2">17</span></div>
+      <input id="rRad" type="range" min="4" max="24" value="17" oninput="setCss('--rad',this.value+'px','v2',this.value)">
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Цветовой акцент</span></div>
+      <div class="chips" id="accChips">
+        <div class="chip act" onclick="setAcc('#2a2a30','#4a4a52',this)">Графит</div>
+        <div class="chip" onclick="setAcc('#162b20','#2e6f4c',this)">BitChat</div>
+        <div class="chip" onclick="setAcc('#182436','#335c96',this)">Olvid</div>
+        <div class="chip" onclick="setAcc('#2e2215','#7a5429',this)">Янтарь</div>
+        <input type="color" id="accPick" value="#4a4a52" oninput="setAccCustom(this.value)" title="Свой цвет" style="width:40px;height:32px;border:none;background:none;padding:0">
+      </div>
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Тема</span></div>
+      <div class="chips" id="themeChips">
+        <div class="chip act" onclick="setTheme('neon',this)">Neon Dark</div>
+        <div class="chip" onclick="setTheme('dark',this)">Тёмная</div>
+        <div class="chip" onclick="setTheme('light',this)">Светлая</div>
+      </div>
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Фон переписки</span></div>
+      <div class="chips" id="patChips">
+        <div class="chip act" onclick="setPat('radial-gradient(#1f1f24 1px,transparent 1px)',this)">Точки</div>
+        <div class="chip" onclick="setPat('linear-gradient(#18181c 1px,transparent 1px),linear-gradient(90deg,#18181c 1px,transparent 1px)',this)">Сетка</div>
+        <div class="chip" onclick="setPat('none',this)">OLED</div>
+      </div>
+    </div>
+
+    <div class="sec">Уведомления</div>
+    <div class="box">
+      <div class="lbl"><span>Системные уведомления</span><span class="tag" id="notifState">Не запрошено</span></div>
+      <button type="button" class="m-btn ok" style="width:100%;margin-bottom:10px" onclick="enableNotifications()">🔔 Разрешить уведомления</button>
+      <div class="lbl"><span>Уведомления о сообщениях</span><label class="sw"><input type="checkbox" id="notifSw" onchange="setNotifyOption('notifications',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl"><span>Показывать текст сообщения</span><label class="sw"><input type="checkbox" id="notifPreviewSw" onchange="setNotifyOption('preview',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl"><span>Звук уведомления</span><label class="sw"><input type="checkbox" id="notifSoundSw" onchange="setNotifyOption('sound',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl"><span>Вибрация</span><label class="sw"><input type="checkbox" id="notifVibrateSw" onchange="setNotifyOption('vibrate',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl"><span>Уведомлять о входящих звонках</span><label class="sw"><input type="checkbox" id="callNotifSw" onchange="setNotifyOption('calls',this.checked)"><span class="sl"></span></label></div>
+      <div class="sub-t">Push работает при разрешении браузера и поддержке уведомлений устройством. На iPhone обычно требуется установить PWA на экран «Домой». Звук и вибрация зависят от режима устройства.</div>
+    </div>
+
+    
+    <div class="sec">Telegram-кастом и фишки</div>
+    <div class="box">
+      <div class="lbl"><span>Градиентные исходящие пузыри</span><label class="sw"><input type="checkbox" id="tgGradSw" onchange="setTgGrad(this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl" style="margin-top:8px"><span>Счётчик символов и спойлер-тег [||текст||]</span><label class="sw"><input type="checkbox" id="tgPerksSw" onchange="setTgPerks(this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl" style="margin-top:10px"><span>Стиль текста сообщений</span></div>
+      <div class="chips" id="msgStyleChips">
+        <div class="chip act" onclick="setMsgStyle('normal',this)">Обычный</div>
+        <div class="chip" onclick="setMsgStyle('italic',this)">Курсив</div>
+        <div class="chip" onclick="setMsgStyle('bold-lead',this)">Жирная 1-я строка</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button type="button" class="m-btn" style="flex:1" onclick="insertSpoilerTemplate()">🙈 Вставить спойлер</button>
+        <button type="button" class="m-btn" style="flex:1" onclick="openSavedFavorites()">⭐ Избранное</button>
+      </div>
+    </div>
+
+            <div class="sec">Кружки и iPhone-стиль (v3.5)</div>
+    <div class="box">
+      <div class="lbl"><span>iOS-стекло и плавные пружины</span><label class="sw"><input type="checkbox" id="iosPolishSw" onchange="setCircleOpt('iosPolish',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl" style="margin-top:8px"><span>Зеркалить фронтальную камеру кружка</span><label class="sw"><input type="checkbox" id="circMirrorSw" onchange="setCircleOpt('mirror',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl" style="margin-top:10px"><span>Размер видеокружка</span><span id="circSizeVal">200px</span></div>
+      <div class="chips" id="circSizeChips">
+        <div class="chip" onclick="setCircleSize(168,this)">Малый</div>
+        <div class="chip act" onclick="setCircleSize(200,this)">Средний</div>
+        <div class="chip" onclick="setCircleSize(232,this)">Большой</div>
+      </div>
+      <div class="lbl" style="margin-top:12px"><span>Ободок видеокружка</span></div>
+      <div class="chips" id="circRingChips">
+        <div class="chip act" onclick="setCircleRing('accent',this)">Акцент</div>
+        <div class="chip" onclick="setCircleRing('#34d399',this)">Изумруд</div>
+        <div class="chip" onclick="setCircleRing('#f472b6',this)">Розовый</div>
+        <div class="chip" onclick="setCircleRing('#fbbf24',this)">Золото</div>
+      </div>
+    </div>
+
+    <div class="sec">Ещё Telegram-копии (v3.4)</div>
+    <div class="box">
+      <div class="lbl"><span>Сохранять черновики в каждом чате</span><label class="sw"><input type="checkbox" id="tgDraftsSw" onchange="setTg34Opt('drafts',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl" style="margin-top:8px"><span>Панель быстрых фраз над вводом</span><label class="sw"><input type="checkbox" id="tgTplBarSw" onchange="setTg34Opt('tplBar',this.checked)"><span class="sl"></span></label></div>
+      <div class="lbl" style="margin-top:8px"><span>Компактная шапка экранов</span><label class="sw"><input type="checkbox" id="tgCompactHdrSw" onchange="setTg34Opt('compactHdr',this.checked)"><span class="sl"></span></label></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button type="button" class="m-btn" style="flex:1" onclick="clearAllDrafts()">🧹 Очистить черновики</button>
+        <button type="button" class="m-btn" style="flex:1" onclick="resetQuickTemplates()">↺ Фразы по умолчанию</button>
+      </div>
+    </div>
+
+    <div class="sec">Дополнительная кастомизация</div>
+    <div class="box">
+      <div class="lbl"><span>Шрифт интерфейса</span></div>
+      <select class="modal-in" id="fontPick" onchange="setFont(this.value)">
+        <option value="system">Системный</option><option value="rounded">Округлый</option><option value="serif">С засечками</option><option value="mono">Моноширинный</option>
+      </select>
+      <div class="lbl" style="margin-top:12px"><span>Плотность сообщений</span></div>
+      <div class="chips" id="densityChips"><div class="chip act" onclick="setDensity('comfortable',this)">Свободно</div><div class="chip" onclick="setDensity('compact',this)">Компактно</div></div>
+      <div class="lbl" style="margin-top:12px"><span>Форма пузырей</span></div>
+      <div class="chips" id="bubbleChips"><div class="chip act" onclick="setBubble('round',this)">Округлые</div><div class="chip" onclick="setBubble('soft',this)">Мягкие</div><div class="chip" onclick="setBubble('square',this)">Прямые</div></div>
+      <div class="lbl" style="margin-top:12px"><span>Цвет фона переписки</span><input type="color" id="wallPick" value="#0b0b0c" onchange="setWallColor(this.value)" style="width:42px;height:32px;border:0;background:none"></div>
+      <button type="button" class="m-btn" style="width:100%;margin-top:8px" onclick="resetAppearance()">↺ Сбросить оформление</button>
+    </div>
+
+    <div class="sec">Шифрование и ключи</div>
+
+    <div class="box">
+      <div class="lbl"><span>Шифрование локального хранилища (IDB)</span><label class="sw"><input type="checkbox" id="idbEncSw" onchange="setIdbEncryption(this.checked)"><span class="sl"></span></label></div>
+      <div class="sub-t">Шифрует сохранённую базу чатов в IndexedDB ключом AES-256-GCM с привязкой к ключу устройства (Aad).</div>
+      <div class="tag" id="idbEncStatusTag" style="display:inline-block;margin-top:6px">AES-256-GCM • Активно</div>
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Ротация ключа E2E (ECDH P-256)</span><span class="tag">Forward Secrecy</span></div>
+      <div class="sub-t" style="margin-bottom:8px">Генерирует новую пару ключей ECDH P-256, перепубликует отпечаток и обновляет ключ локального хранилища.</div>
+      <button type="button" class="m-btn ok" style="width:100%" onclick="rotateIdentityKey()">🔄 Сменить ключ E2E сейчас</button>
+    </div>
+
+    <div class="box">
+      <div class="lbl"><span>Сквозное шифрование личных чатов</span><span class="tag">ECDH P-256 / AES-GCM</span></div>
+      <div class="sub-t">Ключ устройства хранится локально. Публичный ключ публикуется в каталоге контактов Gun. Для нового E2E-соединения собеседник должен открыть v2 и зарегистрировать @username. Старые сообщения v1.5 не зашифрованы задним числом.</div>
+    </div>
+    <div class="sec">P2P-реле Gun</div>
+    <div class="box">
+      <div id="relayList"></div>
+      <div style="display:flex;gap:8px;margin-top:8px"><input class="modal-in" id="relayNew" placeholder="https://relay.example/gun"><button type="button" class="m-btn" onclick="addRelay()">＋</button></div>
+      <button type="button" class="m-btn ok" style="width:100%;margin-top:8px" onclick="saveRelays()">Сохранить реле</button>
+      <div class="sub-t" style="margin-top:7px">Список применяется после перезапуска. Используйте только доверенные HTTPS-реле.</div>
+    </div>
+    <div class="sec">Резервная копия</div>
+    <div class="box">
+      <button type="button" class="m-btn ok" style="width:100%;margin-bottom:8px" onclick="exportBackup()">⬇ Экспортировать JSON-бэкап</button>
+      <input type="file" id="backupInp" accept="application/json,.json" style="display:none" onchange="importBackup(this)">
+      <button type="button" class="m-btn" style="width:100%" onclick="$('backupInp').click()">⬆ Импортировать JSON-бэкап</button>
+      <div class="sub-t" style="margin-top:7px">Бэкап содержит историю, настройки и приватный E2E-ключ. Храните файл в безопасном месте и не отправляйте его посторонним.</div>
+    </div>
+
+    <div class="sec">Безопасность</div>
+    <div class="box">
+      <div class="lbl"><span>PIN-код при входе</span><label class="sw"><input type="checkbox" id="pinSw" onchange="pinToggle(this)"><span class="sl"></span></label></div>
+      <div class="sub-t">6 цифр. Закрывает вход в приложение на этом устройстве. Переписка в памяти браузера при этом не шифруется.</div>
+    </div>
+    <div class="box" id="secOpts" style="display:none">
+      <div class="lbl"><span>Автоблокировка</span></div>
+      <div class="chips" id="autoChips">
+        <div class="chip" onclick="setAuto(0,this)">Сразу</div>
+        <div class="chip" onclick="setAuto(60,this)">1 мин</div>
+        <div class="chip" onclick="setAuto(300,this)">5 мин</div>
+      </div>
+      <div class="lbl" style="margin-top:14px"><span>Стереть всё после 10 неверных PIN</span><label class="sw"><input type="checkbox" id="wipeSw" onchange="sec.wipe=this.checked;lsSet('mz_sec',sec)"><span class="sl"></span></label></div>
+      <button type="button" class="m-btn" style="width:100%" onclick="changePin()">Сменить PIN</button>
+    </div>
+
+    <div class="sec">Приватность и живучесть</div>
+
+    <div class="box">
+      <div class="lbl"><span>Скрывать текст в системных уведомлениях</span><label class="sw"><input type="checkbox" id="stealthNotifSw" onchange="setStealthNotif(this.checked)"><span class="sl"></span></label></div>
+      <div class="sub-t">В push-уведомлениях отображается только факт нового сообщения/звонка без текста (как в Olvid).</div>
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Мгновенная шторка при сворачивании</span><label class="sw"><input type="checkbox" id="instantCoverSw" onchange="setInstantCover(this.checked)"><span class="sl"></span></label></div>
+      <div class="sub-t">Скрывает содержимое экрана при переключении вкладок/приложений и сбрасывает буфер PIN при блокировке.</div>
+    </div>
+
+    <div class="box">
+      <div class="lbl"><span>Скрывать текст сообщений</span><label class="sw"><input type="checkbox" id="blurSw" onchange="toggleBlur(this.checked)"><span class="sl"></span></label></div>
+      <div class="sub-t">Размывает текст. Зажмите пузырь, чтобы прочитать.</div>
+    </div>
+    <div class="box">
+      <div class="lbl"><span>Автоудаление через 15 сек</span><label class="sw"><input type="checkbox" id="burnSw"><span class="sl"></span></label></div>
+      <div class="sub-t">Сообщения автоматически сжигаются у всех участников.</div>
+    </div>
+
+    <div class="sec">Экстренные действия</div>
+    <div class="box"><button type="button" class="danger" id="wipeBtn" onclick="panicWipe()">🔥 Стереть все данные и сменить ключ</button></div>
+  </div>
+  <nav class="mz37-bnav" aria-label="Навигация Mozai P2P">
+    <button type="button" class="mz37-bnav-btn" data-tab="chats" onclick="switchPrimaryTab('chats')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><small>Чаты</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="contacts" onclick="switchPrimaryTab('contacts')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><small>Контакты</small></button>
+    <button type="button" class="mz37-bnav-btn act" data-tab="settings" onclick="switchPrimaryTab('settings')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg><small>Настройки</small></button>
+    <button type="button" class="mz37-bnav-btn" data-tab="profile" onclick="switchPrimaryTab('profile')"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg><small>Профиль</small></button>
+  </nav>
+</div>
+
+<div id="contactModal" class="modal" onclick="if(event.target===this)closeContactModal()">
+  <div class="m-card">
+    <div class="m-ttl" id="contactModalTitle">Контакт Mozai P2P</div>
+    <input type="hidden" id="contactEditId">
+    <div class="lbl"><span>@username или ссылка-приглашение</span></div>
+    <input class="modal-in" id="contactHandleInp" placeholder="@username или ?add=..." style="margin-bottom:8px">
+    <div class="lbl"><span>Псевдоним / имя в адресной книге</span></div>
+    <input class="modal-in" id="contactAliasInp" placeholder="Например: Алексей (Узел 2)" maxlength="40" style="margin-bottom:8px">
+    <div class="lbl"><span>Заметка о контакте</span></div>
+    <input class="modal-in" id="contactNoteInp" placeholder="Необязательно" maxlength="100" style="margin-bottom:8px">
+    <div class="m-btns">
+      <button type="button" class="m-btn" onclick="closeContactModal()">Отмена</button>
+      <button type="button" class="m-btn ok" onclick="saveContactFromModal()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="lock" class="modal" style="background:var(--bg);z-index:999">
+  <div class="m-card" style="text-align:center;background:none;border:none">
+    <div class="m-ttl" id="lockT">Введите PIN</div>
+    <div class="dots" id="lockDots"></div>
+    <div class="pad" id="lockPad"></div>
+    <div class="sub-t" id="lockMsg" style="min-height:18px;margin-bottom:8px"></div>
+    <button type="button" class="m-btn" id="lockCancel" onclick="lockClose()">Отмена</button>
+  </div>
+</div>
+
+<div id="folderModal" class="modal">
+  <div class="m-card">
+    <div class="m-ttl">📁 Папка</div>
+    <input class="modal-in" id="fName" placeholder="Название папки" maxlength="20" style="margin-bottom:8px">
+    <div class="sub-t" style="margin-bottom:4px">Чаты в папке:</div>
+    <div id="fChats"></div>
+    <div class="m-btns">
+      <button type="button" class="m-btn del" id="fDel" onclick="delFolder()">Удалить</button>
+      <button type="button" class="m-btn" onclick="$('folderModal').classList.remove('open')">Отмена</button>
+      <button type="button" class="m-btn ok" onclick="saveFolder()">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div id="circModal" class="modal">
+  <div class="m-card" style="text-align:center">
+    <div class="circ-rec-ring" id="circRing">
+      <video id="circPrev" class="m-circle mirrored" playsinline muted></video>
+    </div>
+    <div class="sub-t" id="circT">0:00 / 0:20</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+      <button type="button" class="m-btn" id="circFlipBtn" onclick="switchCircleCamera()"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 21v-5h5"/></svg> <span>Камера</span></button>
+      <button type="button" class="m-btn" id="circMirrorBtn" onclick="toggleCircleMirror()"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg> <span>Зеркало</span></button>
+    </div>
+    <div class="m-btns" style="justify-content:center">
+      <button type="button" class="m-btn" onclick="circStop(false)">Отмена</button>
+      <button type="button" class="m-btn ok" onclick="circStop(true)">Отправить</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="m-card">
+    <div class="m-ttl">Подключить собеседника</div>
+    <div class="sub-t" style="margin-bottom:8px">Введите @username друга, кодовое слово или отсканируйте QR:</div>
+    <input class="modal-in" id="newName" placeholder="Например: @alex или teapot77">
+    <div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="m-btn" style="flex:1" onclick="startScan()">📷 Камера QR</button><input type="file" id="qrImgInp" accept="image/*" style="display:none" onchange="decodeQrFromFile(this)"><button type="button" class="m-btn" style="flex:1" onclick="$('qrImgInp').click()">🖼️ QR из фото</button></div>
+    <div id="scanBox" style="display:none;margin-top:8px"><video id="scanVid" style="width:100%;border-radius:12px" playsinline></video></div>
+    <div class="m-btns">
+      <button type="button" class="m-btn" onclick="closeModal()">Отмена</button>
+      <button type="button" class="m-btn ok" onclick="createChat()">Подключить</button>
+    </div>
+  </div>
+</div>
+
+<div id="roomModal" class="modal">
+  <div class="m-card">
+    <div class="m-ttl">👥 Групповая комната (общий ключ)</div>
+    <div class="sub-t" style="margin-bottom:8px">Участники с одинаковым названием и паролем обмениваются сообщениями, зашифрованными общим ключом комнаты (AES-GCM-256). Это не персональный E2E-чат.</div>
+    <input class="modal-in" id="roomName" placeholder="Название комнаты (напр. Штаб-418)" style="margin-bottom:8px">
+    <input class="modal-in" id="roomPass" type="password" placeholder="Общий пароль комнаты (AES-256)">
+    <div class="m-btns">
+      <button type="button" class="m-btn" onclick="closeRoomModal()">Отмена</button>
+      <button type="button" class="m-btn ok" onclick="joinPrivateRoom()">Войти в комнату</button>
+    </div>
+  </div>
+</div>
+
+<div id="msgModal" class="modal" onclick="if(event.target===this)closeMsgModal()">
+  <div class="m-card">
+    <div class="m-ttl">Действия с сообщением</div>
+    <div class="emo-row">
+      <button type="button" class="emo-btn" onclick="addReact('👍')">👍</button>
+      <button type="button" class="emo-btn" onclick="addReact('❤️')">❤️</button>
+      <button type="button" class="emo-btn" onclick="addReact('🔥')">🔥</button>
+      <button type="button" class="emo-btn" onclick="addReact('😂')">😂</button>
+      <button type="button" class="emo-btn" onclick="addReact('👀')">👀</button>
+      <button type="button" class="emo-btn" onclick="addReact('🫖')">🫖</button>
+    </div>
+    <button type="button" class="m-btn ok" style="width:100%;margin-bottom:8px" onclick="startReply()">↩ Ответить (цитата)</button>
+    <button type="button" class="m-btn" style="width:100%;margin-bottom:8px" onclick="openFwdModal()">↪ Переслать в другой чат</button>
+    <button type="button" class="m-btn" style="width:100%;margin-bottom:8px" onclick="pinActiveMsg()">📌 Закрепить в чате</button>
+    <button type="button" class="m-btn" id="editBtn" style="width:100%;margin-bottom:8px" onclick="startEdit()">✏️ Редактировать</button>
+    <button type="button" class="m-btn" style="width:100%;margin-bottom:8px" onclick="copyMsgText()">📋 Копировать текст</button>
+    <button type="button" class="m-btn del" style="width:100%;margin-bottom:8px" onclick="deleteMsgForAll()">🗑️ Удалить для всех</button>
+    <button type="button" class="m-btn" style="width:100%" onclick="closeMsgModal()">Закрыть</button>
+  </div>
+</div>
+
+<div id="fwdModal" class="modal" onclick="if(event.target===this)closeFwdModal()">
+  <div class="m-card">
+    <div class="m-ttl">↪ Переслать в чат</div>
+    <div id="fwdList" style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px"></div>
+    <button type="button" class="m-btn" style="width:100%" onclick="closeFwdModal()">Отмена</button>
+  </div>
+</div>
+
+<div id="qrModal" class="modal">
+  <div class="m-card" style="text-align:center">
+    <div class="m-ttl">Мой QR-контакт • Mozai P2P</div>
+    <div class="sub-t" style="margin-bottom:12px">Пусть друг отсканирует этот код камерой или приложением:</div>
+    <div id="qrBox" style="background:#fff;padding:12px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;min-width:204px;min-height:204px;margin-bottom:10px"><canvas id="qrCanvas"></canvas></div>
+    <div class="tag" id="qrUserTxt" style="display:block;margin-bottom:10px;font-size:13px"></div>
+    <button type="button" class="m-btn" id="copyInvBtn" style="width:100%;margin-bottom:8px" onclick="copyInvite(this)">📋 Скопировать ссылку-приглашение</button>
+    <button type="button" class="m-btn ok" style="width:100%" onclick="closeQr()">Готово</button>
+  </div>
+</div>
+
+<div id="callModal" class="modal call-modal" aria-label="Звонок">
+  <div class="m-card call-card">
+    <div class="m-ttl" id="callTitle">Звонок Mozai P2P</div>
+    <div class="call-stage">
+      <video id="remoteCallVideo" autoplay playsinline></video>
+      <div class="call-placeholder" id="callPlaceholder">📞</div>
+      <video id="localCallVideo" autoplay muted playsinline></video>
+    </div>
+    <div class="call-status" id="callStatus">Подключение…</div>
+    <div class="call-controls">
+      <button type="button" class="m-btn" id="callMicBtn" onclick="toggleCallMic()"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/><path d="M8.5 21h7"/></svg> <span>Микрофон</span></button>
+      <button type="button" class="m-btn" id="callCamBtn" onclick="toggleCallCamera()"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="13.5" height="11" rx="2.2"/><path d="m16.5 10.5 4.5-2.5v8l-4.5-2.5"/></svg> <span>Камера</span></button>
+      <button type="button" class="m-btn" id="callFlipBtn" onclick="switchCallCamera()"><svg class="mz-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 21v-5h5"/></svg> <span>Переключить</span></button>
+      <button type="button" class="m-btn del" onclick="endCall(true)">Завершить</button>
+    </div>
+    <div class="m-btns" id="incomingCallActions" style="display:none">
+      <button type="button" class="m-btn del" onclick="rejectCall()">Отклонить</button>
+      <button type="button" class="m-btn ok" onclick="acceptCall()">Принять</button>
+    </div>
+  </div>
+</div>
+<div id="lightbox" class="lightbox" onclick="closeLightbox()"><button type="button" class="lightbox-close" aria-label="Закрыть">✕</button><img id="lightboxImg" alt="Фото в полном размере"></div>
+<script src="script.js?v=380"></script>
+<script src="local-p2p.js?v=390"></script>
+<script src="hybrid-transport.js?v=390
+<script src="subur-mod.js?v=393"></script>"></script>
+
+<div id="chatManageModal" class="modal" onclick="if(event.target===this)closeChatManageModal()">
+  <div class="m-card">
+    <div class="m-ttl" id="chatManageTitle">Управление чатом</div>
+    <div class="sub-t" id="chatManageInfo" style="margin-bottom:10px"></div>
+    <button type="button" class="m-btn" style="width:100%;margin-bottom:8px" onclick="clearCurrentChatHistory()">🧹 Очистить историю чата</button>
+    <button type="button" class="m-btn del" id="deleteChatBtn" style="width:100%;margin-bottom:8px" onclick="deleteCurrentChat()">🗑️ Удалить чат из списка</button>
+    <button type="button" class="m-btn" style="width:100%" onclick="closeChatManageModal()">Закрыть</button>
+  </div>
+</div>
+
+
+<div id="secVerifyModal" class="modal" onclick="if(event.target===this)closeSecVerifyModal()">
+  <div class="m-card">
+    <div class="m-ttl" id="secVerifyTitle">Проверка ключей E2E</div>
+    <div class="sub-t" id="secVerifySubtitle" style="margin-bottom:10px"></div>
+    <div class="box" style="margin:0 0 10px;padding:10px 12px">
+      <div class="sub-t">Ваш отпечаток ключа (Safety Number):</div>
+      <div class="tag" id="myKeyFingerprint" style="display:block;margin-top:4px;font-size:12px;word-break:break-all"></div>
+    </div>
+    <div class="box" id="peerKeyBox" style="margin:0 0 10px;padding:10px 12px">
+      <div class="sub-t">Отпечаток собеседника / канала:</div>
+      <div class="tag" id="peerKeyFingerprint" style="display:block;margin-top:4px;font-size:12px;word-break:break-all"></div>
+      <div class="sub-t" id="peerVerifyStatus" style="margin-top:6px"></div>
+    </div>
+    <button type="button" class="m-btn ok" id="togglePeerVerifyBtn" style="width:100%;margin-bottom:8px" onclick="togglePeerVerified()">✓ Пометить контакт как проверенный</button>
+    <button type="button" class="m-btn" style="width:100%" onclick="closeSecVerifyModal()">Закрыть</button>
+  </div>
+</div>
+
+
+<div id="suburWelcomeModal" class="modal" style="z-index:9990">
+  <div class="m-card" style="max-width:420px;border-radius:20px;padding:18px;border:1px solid rgba(56,189,248,.35);background:linear-gradient(180deg,#0f1722 0%,#0b1018 100%)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <div class="ava" style="width:44px;height:44px;font-size:18px;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;font-weight:800">M3</div>
+      <div>
+        <div class="m-ttl" style="margin:0;font-size:18px">Mosi P2P 3.9 • Subur Mod</div>
+        <div class="sub-t" style="font-size:12px">Понятный старт для новых пользователей</div>
+      </div>
+    </div>
+
+    <div class="box" style="padding:12px;margin-bottom:12px;background:rgba(255,255,255,.03)">
+      <div style="font-weight:700;margin-bottom:6px;font-size:13px">Как начать за 3 шага:</div>
+      <div class="sub-t" style="margin-bottom:5px">1. <b>Задайте свой @username</b> в Профиле — так вас найдут.</div>
+      <div class="sub-t" style="margin-bottom:5px">2. <b>Введите @юзернейм в поиске чатов</b>, нажмите на результат и напишите — сообщения уйдут сразу или долетят с задержкой при появлении связи.</div>
+      <div class="sub-t">3. <b>Офлайн / раздача Wi-Fi:</b> рядом работает локальный P2P без интернета.</div>
+    </div>
+
+    <div class="lbl"><span>Ваш @username для старта</span></div>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input class="modal-in" id="suburStartUserInp" placeholder="@ваш_ник">
+      <button type="button" class="m-btn ok" onclick="suburApplyQuickUsername()">Сохранить</button>
+    </div>
+
+    <div class="m-btns" style="gap:8px">
+      <button type="button" class="m-btn ok" style="flex:1" onclick="suburCompleteOnboarding()">Начать общение</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

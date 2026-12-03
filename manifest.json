@@ -1,0 +1,59 @@
+{
+  "name": "Mozai P2P v3.8 Full App",
+  "short_name": "Mozai P2P",
+  "version": "3.8.0",
+  "description": "Mozai P2P v3.7.3 Full App — Чаты, Контакты (@username, QR, Safety Number), Настройки v3.6, Профиль, E2E ECDH P-256 + AES-GCM-256, офлайн-очередь IndexedDB, звонки, голос и видеокружки",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070913",
+  "theme_color": "#070913",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23141416'/%3E%3Cpath d='M180 140c0-25 25-40 25-65M256 130c0-25 25-40 25-65M332 140c0-25 25-40 25-65' stroke='%2385858c' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3Cpath d='M140 215h232v135a72 72 0 0 1-72 72H212a72 72 0 0 1-72-72V215z' fill='%23ededed'/%3E%3Cpath d='M372 245h40a40 40 0 0 1 0 80h-40M140 265l-60-40v70l60 20' stroke='%23ededed' stroke-width='26' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='218' y='175' width='76' height='26' rx='12' fill='%23ededed'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23141416'/%3E%3Cpath d='M180 140c0-25 25-40 25-65M256 130c0-25 25-40 25-65M332 140c0-25 25-40 25-65' stroke='%2385858c' stroke-width='20' stroke-linecap='round' fill='none'/%3E%3Cpath d='M140 215h232v135a72 72 0 0 1-72 72H212a72 72 0 0 1-72-72V215z' fill='%23ededed'/%3E%3Cpath d='M372 245h40a40 40 0 0 1 0 80h-40M140 265l-60-40v70l60 20' stroke='%23ededed' stroke-width='26' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Crect x='218' y='175' width='76' height='26' rx='12' fill='%23ededed'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./index.html",
+  "scope": "./",
+  "lang": "ru",
+  "dir": "ltr",
+  "categories": [
+    "social",
+    "communication"
+  ],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "shortcuts": [
+    {
+      "name": "Чаты",
+      "short_name": "Чаты",
+      "url": "./index.html#chats"
+    },
+    {
+      "name": "Контакты",
+      "short_name": "Контакты",
+      "url": "./index.html#contacts"
+    },
+    {
+      "name": "Профиль",
+      "short_name": "Профиль",
+      "url": "./index.html#profile"
+    },
+    {
+      "name": "Настройки",
+      "short_name": "Настройки",
+      "url": "./index.html#settings"
+    }
+  ]
+}

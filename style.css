@@ -1,0 +1,1106 @@
+:root{--bg:#0b0b0c;--card:#141416;--el:#1f1f23;--in:#1a1a1e;--out:#2a2a30;--txt:#ededed;--sub:#85858c;--brd:#242429;--acc:#4a4a52;--fs:16px;--rad:17px;--pat:radial-gradient(#1f1f24 1px,transparent 1px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-family,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);height:100%;overflow:hidden}
+body > div:not(.scr):not(.modal):not(.lightbox),body > iframe,body > aside,body > footer,[id*="netlify"],[class*="netlify"],[data-netlify]{display:none!important;visibility:hidden!important;opacity:0!important;height:0!important;width:0!important;pointer-events:none!important;position:fixed!important;left:-9999px!important}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);transition:transform .22s ease;z-index:1}
+.hid-r{transform:translateX(100%);pointer-events:none}
+.hid-l{transform:translateX(-25%);opacity:.4;pointer-events:none}
+.hdr{height:56px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--brd);flex-shrink:0}
+.hdr-l,.hdr-r{display:flex;align-items:center;gap:6px;min-width:0}
+.title{font-size:19px;font-weight:700;white-space:nowrap}
+.tag{font-size:10px;background:var(--el);border:1px solid var(--brd);padding:2px 6px;border-radius:6px;color:var(--sub);font-family:monospace;white-space:nowrap}
+.btn{background:none;border:none;color:var(--txt);font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn:active{background:var(--el)}
+.btn.pin-on{background:var(--el);border:1px solid var(--acc)}
+.tabs{display:flex;gap:6px;padding:8px 14px 4px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 12px;border-radius:14px;background:var(--card);border:1px solid var(--brd);color:var(--sub);font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.tab.act{background:var(--acc);color:#fff;border-color:var(--acc)}
+.srch{padding:8px 14px}
+.srch input,.bar input,.modal-in{width:100%;background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:10px 14px;color:var(--txt);font-size:15px;outline:none}
+.list,.scroll{flex:1;overflow-y:auto}
+.item{display:flex;align-items:center;padding:12px 16px;gap:12px;border-bottom:1px solid #131316;cursor:pointer}
+.item:active{background:var(--card)}
+.item.pinned{background:rgba(255,255,255,.02)}
+.ava{width:46px;height:46px;border-radius:50%;background:var(--el);border:1px solid var(--acc);display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0}
+.ava-s{width:36px;height:36px;font-size:14px}
+.info{flex:1;min-width:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.name{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.time{font-size:12px;color:var(--sub);flex-shrink:0}
+.typing{color:#6ee7b7!important;font-weight:600}
+.prev{font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.bdg{background:var(--acc);color:#fff;font-size:11px;padding:2px 7px;border-radius:10px;flex-shrink:0}
+.pin-msg{background:var(--card);border-bottom:1px solid var(--brd);padding:7px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;flex-shrink:0}
+.pin-msg.show{display:flex}
+.pin-msg-info{border-left:3px solid #6ee7b7;padding-left:8px;min-width:0;flex:1}
+.pin-msg-t{font-size:11px;font-weight:700;color:#6ee7b7}
+.pin-msg-s{font-size:12px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background-image:var(--pat);background-size:20px 20px}
+.sys{align-self:center;font-size:11px;color:var(--sub);background:rgba(20,20,22,.9);border:1px solid var(--brd);padding:5px 10px;border-radius:10px;margin:4px 0;text-align:center}
+.m{max-width:82%;padding:9px 13px;border-radius:var(--rad);font-size:var(--fs);line-height:1.35;word-wrap:break-word;transition:filter .2s;cursor:pointer;position:relative}
+.m-in{align-self:flex-start;background:var(--in);border:1px solid var(--brd);border-bottom-left-radius:4px}
+.m-out{align-self:flex-end;background:var(--out);border:1px solid var(--acc);border-bottom-right-radius:4px}
+.m.hl{outline:2px solid #6ee7b7}
+.blur-txt .m{filter:blur(5px)}
+.blur-txt .m:active{filter:none}
+.fwd-lbl{font-size:11px;color:#93c5fd;margin-bottom:4px;font-style:italic}
+.q-box{background:rgba(0,0,0,.28);border-left:3px solid #9ca3af;padding:5px 8px;border-radius:6px;margin-bottom:6px;font-size:12px}
+.q-who{font-weight:600;color:#d4d4d8;margin-bottom:1px}
+.q-txt{color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-img{max-width:100%;max-height:240px;border-radius:10px;display:block;margin-bottom:5px;object-fit:cover}
+.reacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.r-pill{background:rgba(0,0,0,.35);border:1px solid var(--brd);border-radius:10px;padding:2px 6px;font-size:12px;display:inline-flex;align-items:center;gap:3px}
+.meta{float:right;margin:4px 0 0 8px;font-size:11px;color:var(--sub)}
+.rep-bar{background:var(--card);border-top:1px solid var(--brd);padding:7px 14px;display:none;align-items:center;justify-content:space-between;gap:10px}
+.rep-bar.show{display:flex}
+.rep-info{border-left:3px solid var(--acc);padding-left:8px;min-width:0;flex:1}
+.rep-t{font-size:12px;font-weight:600;color:var(--txt)}
+.rep-s{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{padding:8px 10px;background:var(--card);border-top:1px solid var(--brd);display:flex;gap:6px;align-items:center}
+.bar input{border-radius:20px;background:var(--el);padding:9px 13px}
+.send{width:40px;height:40px;border-radius:50%;background:var(--acc);border:none;color:#fff;font-size:17px;flex-shrink:0;cursor:pointer}
+.sec{font-size:12px;font-weight:600;color:var(--sub);text-transform:uppercase;margin:16px 16px 6px}
+.box{background:var(--card);margin:0 12px 10px;padding:14px 16px;border-radius:16px;border:1px solid var(--brd)}
+.lbl{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-bottom:8px}
+.sub-t{font-size:12px;color:var(--sub);line-height:1.4}
+input[type=range]{width:100%;accent-color:#bbb}
+.sw{position:relative;width:44px;height:24px;flex-shrink:0}
+.sw input{opacity:0;width:0;height:0}
+.sl{position:absolute;inset:0;background:#2c2c32;border-radius:24px;transition:.2s;cursor:pointer}
+.sl:before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked+.sl{background:#4c8c64}
+input:checked+.sl:before{transform:translateX(20px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chip{padding:6px 12px;border-radius:10px;background:var(--el);border:1px solid var(--brd);font-size:13px;cursor:pointer}
+.chip.act{border-color:#fff;background:#2f2f36}
+.danger{width:100%;padding:12px;border-radius:12px;background:#2a1518;border:1px solid #5c2329;color:#ff8a93;font-weight:600;font-size:14px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:99}
+.modal.open{display:flex}
+.m-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px;width:100%;max-width:340px;max-height:85vh;overflow-y:auto}
+.m-ttl{font-weight:600;margin-bottom:10px;font-size:16px}
+.m-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.m-btn{padding:9px 14px;border-radius:10px;border:none;background:var(--el);color:var(--txt);font-size:14px;cursor:pointer;text-align:center}
+.m-btn.ok{background:var(--acc);color:#fff;font-weight:600}
+.m-btn.del{background:#2a1518;color:#ff8a93;border:1px solid #5c2329}
+.emo-row{display:flex;justify-content:space-between;gap:4px;margin-bottom:12px;background:var(--el);padding:8px;border-radius:14px}
+.emo-btn{background:none;border:none;font-size:22px;cursor:pointer;padding:4px;border-radius:8px}
+.emo-btn:active{background:var(--acc)}
+html.light{--bg:#f4f4f6;--card:#fff;--el:#ececf0;--in:#fff;--txt:#111114;--sub:#6b6b73;--brd:#dcdce2}
+html.light .m-out{background:color-mix(in srgb,var(--acc) 20%,#fff)}
+html.light .item{border-color:var(--brd)}
+html.light .sys{background:rgba(255,255,255,.9)}
+html.light .tab.act,html.light .bdg{color:#fff}
+.vox{display:flex;align-items:center;gap:8px;min-width:200px;margin-bottom:4px}
+.vox button{border:none;border-radius:50%;width:34px;height:34px;background:var(--acc);color:#fff;cursor:pointer;flex-shrink:0}
+.vox .spd{border-radius:10px;width:auto;height:24px;padding:0 8px;font-size:11px;background:var(--el);color:var(--txt)}
+.vbar{flex:1;height:4px;background:var(--brd);border-radius:2px;overflow:hidden}
+.vbar i{display:block;height:100%;width:0;background:var(--acc)}
+.m-circle{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block;margin-bottom:5px;background:#000}
+.btn.rec{background:#c0392b;color:#fff}
+.dots{display:flex;gap:12px;justify-content:center}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--sub)}
+.dots i.on{background:var(--txt);border-color:var(--txt)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin:20px 0 10px}
+.pad button{height:72px;border-radius:50%;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:24px;cursor:pointer}
+.pad button:active{background:var(--el)}
+.cover .scr{filter:blur(24px)}
+.fch{display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:14px}
+
+/* Mozai v2.0 */
+.relay-row{display:flex;gap:7px;align-items:center;margin:6px 0}.relay-row input{min-width:0;flex:1}.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:18px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}.lightbox-close{position:absolute;right:16px;top:16px;width:42px;height:42px;border:0;border-radius:50%;background:#222;color:#fff;font-size:22px;cursor:pointer}.lightbox{touch-action:pan-y}
+
+/* Mozai P2P WebRTC calls */
+.call-card{max-width:520px;text-align:center}.call-stage{position:relative;width:100%;aspect-ratio:4/3;background:#080809;border-radius:14px;overflow:hidden}.call-stage #remoteCallVideo{width:100%;height:100%;object-fit:contain;background:#080809}.call-stage #localCallVideo{position:absolute;right:10px;bottom:10px;width:28%;max-height:34%;aspect-ratio:3/4;object-fit:cover;border:2px solid rgba(255,255,255,.8);border-radius:10px;background:#222}.call-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;color:#fff;pointer-events:none}.call-status{padding:12px 4px;color:var(--sub);font-size:14px}.call-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.call-controls .m-btn{flex:1;min-width:100px}.call-modal .m-card{max-height:92vh}.call-stage.audio #remoteCallVideo{opacity:0}.call-stage.audio #localCallVideo{display:none}
+
+/* Mozai v2.2 notifications and deeper personalization */
+:root{--chat-wall:var(--bg)}
+#mlist{background-color:var(--chat-wall);background-image:var(--pat);}
+html.compact .m{margin-top:3px;margin-bottom:3px;padding-top:6px;padding-bottom:6px}
+html[data-bubble="soft"] .m,html[data-bubble="soft"] .m-in,html[data-bubble="soft"] .m-out{border-radius:10px!important}
+html[data-bubble="square"] .m,html[data-bubble="square"] .m-in,html[data-bubble="square"] .m-out{border-radius:5px!important}
+.toast-host{position:fixed;z-index:2000;top:calc(env(safe-area-inset-top) + 12px);left:12px;right:12px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.mozai-toast{background:var(--card);color:var(--txt);border:1px solid var(--acc);box-shadow:0 8px 28px #0006;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;animation:toastIn .18s ease;pointer-events:auto}
+.mozai-toast strong{font-size:14px}.mozai-toast span{font-size:13px;color:var(--sub);overflow-wrap:anywhere}.mozai-toast.hide{opacity:0;transform:translateY(-8px);transition:.22s}
+@keyframes toastIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+/* v2.4: визуальная индикация результатов поиска */
+.item.search-result .prev { color: var(--accent, #6b8cff); }
+.m.search-hit { outline: 2px solid var(--accent, #6b8cff); outline-offset: 3px; animation: mozaiSearchPulse 1.2s ease-in-out 2; }
+@keyframes mozaiSearchPulse { 0%,100% { box-shadow: 0 0 0 0 transparent; } 50% { box-shadow: 0 0 0 5px rgba(107,140,255,.18); } }
+
+/* v2.5 delivery/read receipt indicator */
+.receipt{display:inline-block;margin-left:3px;letter-spacing:-2px;font-weight:700;color:var(--accent,#7b9cff);cursor:help}
+
+/* v2.6 PWA installation settings */
+#installBox .m-btn:disabled{opacity:.72;cursor:default}
+#installHelp{line-height:1.45}
+
+/* v2.7: call recovery and input hardening; no visual overrides required */
+
+
+/* ===== Mozai P2P v2.8: Neon Dark, Network Banner, Files & Avatars ===== */
+html.neon {
+  --bg: #070913;
+  --card: #0e1324;
+  --el: #161e38;
+  --in: #11182d;
+  --out: #172647;
+  --txt: #f0f6ff;
+  --sub: #8ea3cc;
+  --brd: #22315c;
+  --acc: #00e5ff;
+  --pat: radial-gradient(#1b294d 1px, transparent 1px);
+}
+html.neon .hdr {
+  box-shadow: 0 1px 16px rgba(0, 229, 255, 0.12);
+}
+html.neon .tab.act,
+html.neon .bdg,
+html.neon .send,
+html.neon .m-btn.ok {
+  color: #041019;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+}
+html.neon .m-out {
+  border-color: rgba(0, 229, 255, 0.55);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);
+}
+html.neon .ava {
+  border-color: #00e5ff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.25);
+}
+.net-banner {
+  font-size: 12px;
+  padding: 6px 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--brd);
+  color: var(--sub);
+  display: none;
+  flex-shrink: 0;
+}
+.net-banner.show { display: block; }
+.net-banner.warn { color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+.net-banner.ok { color: #34d399; background: rgba(52, 211, 153, 0.08); }
+.file-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--brd);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-bottom: 5px;
+}
+.file-card-info { min-width: 0; flex: 1; }
+.file-card-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.file-card-meta { font-size: 11px; color: var(--sub); }
+.file-dl {
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--acc);
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+html.neon .file-dl { color: #041019; }
+.ava img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+
+/* ===== Mozai P2P v2.9: Network Banner Wrap & Retry Button ===== */
+.net-banner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  padding: 6px 14px;
+  background: var(--card);
+  border-bottom: 1px solid var(--brd);
+  color: var(--sub);
+  flex-shrink: 0;
+}
+.net-banner-wrap.show { display: flex; }
+.net-banner-wrap.warn { color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+.net-banner-wrap.ok { color: #34d399; background: rgba(52, 211, 153, 0.08); }
+.net-banner-txt { flex: 1; min-width: 0; }
+.net-retry-btn {
+  background: var(--el);
+  color: var(--txt);
+  border: 1px solid var(--brd);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.net-retry-btn:active { background: var(--acc); }
+
+
+/* ===== Mozai P2P v3.0: Quick Reactions & Chat Management ===== */
+.quick-reacts {
+  display: inline-flex;
+  gap: 3px;
+  margin-top: 6px;
+  opacity: 0.78;
+  transition: opacity 0.15s ease;
+}
+.m:hover .quick-reacts,
+.m:focus-within .quick-reacts {
+  opacity: 1;
+}
+.q-emo-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  padding: 1px 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--txt);
+  cursor: pointer;
+}
+.q-emo-btn:active,
+.q-emo-btn.active-emo {
+  background: var(--acc);
+  border-color: var(--acc);
+}
+html.neon .q-emo-btn.active-emo {
+  color: #041019;
+  font-weight: 700;
+}
+.chat-manage-trigger {
+  background: none;
+  border: 1px solid var(--brd);
+  color: var(--sub);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.chat-manage-trigger:active {
+  background: var(--el);
+  color: var(--txt);
+}
+
+
+/* ===== Mozai P2P v3.1: Olvid / Bitchat Security & Privacy Layer ===== */
+.sec-verify-trigger {
+  background: none;
+  border: 1px solid var(--brd);
+  color: #6ee7b7;
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sec-verify-trigger.verified {
+  border-color: #34d399;
+  background: rgba(52, 211, 153, 0.14);
+}
+.sec-verify-trigger:active {
+  background: var(--el);
+}
+html.instant-hide .scr,
+html.instant-hide .modal,
+html.instant-hide .lightbox {
+  filter: blur(28px) brightness(0.45) !important;
+  transition: none !important;
+}
+
+
+/* ===== Mozai P2P v3.3: Telegram-style Customizer & Fun Perks ===== */
+html.tg-grad .m-out {
+  background: linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 55%, #181820)) !important;
+  color: #fff;
+}
+html.light.tg-grad .m-out {
+  background: linear-gradient(135deg, var(--acc), color-mix(in srgb, var(--acc) 65%, #ffffff)) !important;
+  color: #fff;
+}
+html[data-msg-style="italic"] .m {
+  font-style: italic;
+}
+html[data-msg-style="bold-lead"] .m::first-line {
+  font-weight: 600;
+}
+.spoiler-chip {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px dashed var(--brd);
+  border-radius: 7px;
+  padding: 1px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+.spoiler-chip.revealed {
+  background: rgba(110, 231, 183, 0.14);
+  border-style: solid;
+  border-color: rgba(110, 231, 183, 0.4);
+}
+.msg-counter {
+  font-size: 11px;
+  color: var(--sub);
+  padding: 0 14px 4px;
+  text-align: right;
+  background: var(--card);
+}
+.star-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0.75;
+  padding: 0 2px;
+}
+.star-btn.starred {
+  opacity: 1;
+  color: #fbbf24;
+}
+
+
+/* ===== Mozai P2P v3.4: More Telegram Perks (Drafts, Templates, Compact Header) ===== */
+.draft-badge {
+  color: #f87171 !important;
+  font-weight: 600;
+}
+.quick-tpl-bar {
+  display: flex;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--card);
+  border-top: 1px solid var(--brd);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.quick-tpl-bar::-webkit-scrollbar {
+  display: none;
+}
+.tpl-pill {
+  background: var(--el);
+  border: 1px solid var(--brd);
+  color: var(--txt);
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tpl-pill:active {
+  background: var(--acc);
+}
+html.compact-hdr .hdr {
+  height: 48px;
+}
+html.compact-hdr .title {
+  font-size: 17px;
+}
+
+
+/* ===== Mozai P2P v3.5: Smooth iOS Motion, Circle Fixes & Circle Customizer ===== */
+:root {
+  --ios-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --circle-size: 200px;
+  --circle-ring: var(--acc);
+}
+
+.scr {
+  transition: transform 0.34s var(--ios-spring), opacity 0.26s var(--ios-ease);
+  will-change: transform, opacity;
+}
+
+.m {
+  transition: transform 0.22s var(--ios-spring), filter 0.2s var(--ios-ease), box-shadow 0.2s var(--ios-ease);
+  will-change: transform;
+}
+
+.m:active {
+  transform: scale(0.985);
+}
+
+.btn,
+.m-btn,
+.chip,
+.tab,
+.tpl-pill {
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease), opacity 0.2s var(--ios-ease);
+}
+
+.btn:active,
+.m-btn:active,
+.chip:active,
+.tab:active {
+  transform: scale(0.95);
+}
+
+.modal {
+  opacity: 0;
+  transition: opacity 0.22s var(--ios-ease);
+}
+.modal.open {
+  opacity: 1;
+}
+.modal .m-card {
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.28s var(--ios-spring);
+}
+.modal.open .m-card {
+  transform: translateY(0) scale(1);
+}
+
+/* iPhone / iOS glass & clean polish */
+html.ios-polish .hdr,
+html.ios-polish .bar,
+html.ios-polish .quick-tpl-bar,
+html.ios-polish .rep-bar,
+html.ios-polish .pin-msg {
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+}
+html:not(.light).ios-polish .hdr,
+html:not(.light).ios-polish .bar,
+html:not(.light).ios-polish .quick-tpl-bar {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+}
+html.light.ios-polish .hdr,
+html.light.ios-polish .bar,
+html.light.ios-polish .quick-tpl-bar {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+/* Circle video messages & customizer */
+.m-circle-wrap {
+  position: relative;
+  width: var(--circle-size);
+  height: var(--circle-size);
+  margin-bottom: 6px;
+  display: inline-block;
+}
+.m-circle {
+  width: var(--circle-size);
+  height: var(--circle-size);
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #08090d;
+  border: 2.5px solid var(--circle-ring);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.24s var(--ios-spring), border-color 0.2s var(--ios-ease);
+}
+.m-circle:active {
+  transform: scale(0.97);
+}
+.m-circle.mirrored {
+  transform: scaleX(-1);
+}
+.m-circle.mirrored:active {
+  transform: scaleX(-1) scale(0.97);
+}
+.circle-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: rgba(10, 12, 18, 0.76);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.circ-rec-ring {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  padding: 4px;
+  background: conic-gradient(#34d399 var(--circ-prog, 0%), rgba(255, 255, 255, 0.14) 0%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.circ-rec-ring .m-circle {
+  width: 236px;
+  height: 236px;
+  margin: 0;
+  border: none;
+}
+
+/* Mozai P2P v3.7 Full App — Navigation, Contacts & Profile */
+.scr.has-bnav .list,
+.scr.has-bnav .scroll {
+  padding-bottom: 74px;
+}
+
+.mz37-bnav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 6px 10px 8px;
+  background: rgba(18, 18, 22, 0.94);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid var(--brd);
+  z-index: 25;
+}
+
+.mz37-bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--sub);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.mz37-bnav-btn span {
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+.mz37-bnav-btn small {
+  font-size: 11px;
+  line-height: 1.1;
+}
+
+.mz37-bnav-btn.act {
+  background: var(--el);
+  color: var(--txt);
+  font-weight: 600;
+}
+
+.mz37-c-actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 14px 8px;
+  flex-wrap: wrap;
+}
+
+.mz37-contact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 0 12px 8px;
+  background: var(--card);
+  border: 1px solid var(--brd);
+  border-radius: 16px;
+}
+
+.mz37-contact-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.mz37-contact-title {
+  font-weight: 600;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mz37-contact-sub {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.mz37-contact-fp {
+  font-size: 11px;
+  color: var(--sub);
+  font-family: monospace;
+  margin-top: 3px;
+  word-break: break-all;
+}
+
+.mz37-contact-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mz37-c-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--brd);
+  background: var(--el);
+  color: var(--txt);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mz37-c-btn.ok {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+
+.mz37-c-btn.del {
+  border-color: rgba(255, 69, 58, 0.45);
+  background: rgba(255, 69, 58, 0.14);
+  color: #ff6961;
+}
+
+.mz37-empty {
+  text-align: center;
+  color: var(--sub);
+  padding: 28px 18px;
+  font-size: 14px;
+}
+
+
+/* ===== Mozai P2P v3.7.3 Berry Button & Interface Polish ===== */
+button,
+.btn,
+.m-btn,
+.tab,
+.chip,
+.tpl-pill,
+.mz37-bnav-btn,
+.mz37-c-btn,
+.q-emo-btn,
+.chat-manage-trigger,
+.sec-verify-trigger,
+.star-btn,
+.vox button,
+.pad button,
+.emo-btn {
+  touch-action: manipulation;
+  user-select: none;
+}
+
+button:focus-visible,
+.btn:focus-visible,
+.m-btn:focus-visible,
+.tab:focus-visible,
+.chip:focus-visible,
+.tpl-pill:focus-visible,
+.mz37-bnav-btn:focus-visible,
+.mz37-c-btn:focus-visible,
+.q-emo-btn:focus-visible,
+.chat-manage-trigger:focus-visible,
+.sec-verify-trigger:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.hdr {
+  height: 58px;
+  padding: 0 14px;
+  gap: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--brd) 85%, transparent);
+}
+
+.hdr-l,
+.hdr-r {
+  gap: 6px;
+}
+
+.btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--el) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brd) 88%, transparent);
+  color: var(--txt);
+  font-size: 17px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease), border-color 0.2s var(--ios-ease), box-shadow 0.2s var(--ios-ease);
+}
+
+.btn:hover {
+  background: var(--el);
+  border-color: color-mix(in srgb, var(--acc) 55%, var(--brd));
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: scale(0.93);
+  background: color-mix(in srgb, var(--acc) 26%, var(--el));
+}
+
+.btn.pin-on {
+  background: color-mix(in srgb, var(--acc) 24%, var(--el));
+  border-color: var(--acc);
+  color: var(--txt);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--acc) 26%, transparent);
+}
+
+.btn.rec {
+  background: linear-gradient(145deg, #ef4444, #b91c1c);
+  border-color: rgba(254, 202, 202, 0.45);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+.m-btn {
+  min-height: 40px;
+  padding: 9px 15px;
+  border-radius: 13px;
+  border: 1px solid var(--brd);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--el) 94%, #ffffff 6%), var(--el));
+  color: var(--txt);
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease), border-color 0.2s var(--ios-ease), filter 0.2s var(--ios-ease);
+}
+
+.m-btn:hover {
+  border-color: color-mix(in srgb, var(--acc) 52%, var(--brd));
+  filter: brightness(1.06);
+}
+
+.m-btn:active {
+  transform: scale(0.96);
+}
+
+.m-btn.ok {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--acc) 114%, #ffffff 10%), var(--acc));
+  border-color: color-mix(in srgb, var(--acc) 85%, #ffffff 15%);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--acc) 32%, transparent);
+}
+
+.m-btn.del,
+.danger {
+  background: linear-gradient(180deg, rgba(255, 69, 58, 0.22), rgba(140, 24, 32, 0.28));
+  border-color: rgba(255, 105, 97, 0.45);
+  color: #ff8e88;
+  font-weight: 600;
+}
+
+.danger {
+  min-height: 44px;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(140, 24, 32, 0.24);
+  transition: transform 0.16s var(--ios-spring), filter 0.2s var(--ios-ease);
+}
+
+.danger:active {
+  transform: scale(0.97);
+}
+
+.bar {
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  gap: 7px;
+  border-top: 1px solid color-mix(in srgb, var(--brd) 85%, transparent);
+}
+
+.bar .btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+}
+
+.bar input {
+  min-height: 40px;
+  border-radius: 18px;
+  background: var(--el);
+  border: 1px solid color-mix(in srgb, var(--brd) 90%, transparent);
+  padding: 9px 14px;
+  transition: border-color 0.2s var(--ios-ease), box-shadow 0.2s var(--ios-ease);
+}
+
+.bar input:focus {
+  border-color: color-mix(in srgb, var(--acc) 65%, var(--brd));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 16%, transparent);
+}
+
+.send {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--acc) 115%, #ffffff 12%), var(--acc));
+  border: 1px solid color-mix(in srgb, var(--acc) 85%, #ffffff 15%);
+  color: #fff;
+  font-size: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--acc) 36%, transparent);
+  transition: transform 0.16s var(--ios-spring), box-shadow 0.2s var(--ios-ease);
+}
+
+.send:hover {
+  transform: translateY(-1px);
+}
+
+.send:active {
+  transform: scale(0.93);
+}
+
+.tab {
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--brd);
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tab:hover {
+  color: var(--txt);
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--brd));
+}
+
+.tab.act {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--acc) 112%, #ffffff 8%), var(--acc));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--acc) 30%, transparent);
+}
+
+.chip {
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 12px;
+  background: var(--el);
+  border: 1px solid var(--brd);
+  color: var(--txt);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip:hover {
+  border-color: color-mix(in srgb, var(--acc) 50%, var(--brd));
+}
+
+.chip.act {
+  background: color-mix(in srgb, var(--acc) 24%, var(--el));
+  border-color: var(--acc);
+  color: var(--txt);
+  font-weight: 600;
+}
+
+.tpl-pill {
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--el);
+  border: 1px solid var(--brd);
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tpl-pill:hover {
+  border-color: color-mix(in srgb, var(--acc) 55%, var(--brd));
+  color: var(--txt);
+}
+
+.mz37-c-btn {
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease);
+}
+
+.mz37-c-btn:active {
+  transform: scale(0.95);
+}
+
+.chat-manage-trigger,
+.sec-verify-trigger {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--el) 72%, transparent);
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease);
+}
+
+.chat-manage-trigger:active,
+.sec-verify-trigger:active {
+  transform: scale(0.92);
+}
+
+.emo-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease);
+}
+
+.emo-btn:hover {
+  background: color-mix(in srgb, var(--acc) 20%, transparent);
+  transform: translateY(-1px);
+}
+
+.emo-btn:active {
+  transform: scale(0.9);
+  background: var(--acc);
+}
+
+.box,
+.mz37-contact-card {
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+.item {
+  border-radius: 14px;
+  margin: 2px 8px;
+  padding: 11px 12px;
+  border-bottom: none;
+  transition: background-color 0.18s var(--ios-ease), transform 0.16s var(--ios-spring);
+}
+
+.item:hover {
+  background: color-mix(in srgb, var(--card) 85%, var(--el));
+}
+
+.item:active {
+  transform: scale(0.99);
+  background: var(--el);
+}
+
+.mz37-bnav {
+  height: 66px;
+  padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  border-top: 1px solid var(--brd);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.24);
+}
+
+.mz37-bnav-btn {
+  border-radius: 14px;
+  transition: transform 0.16s var(--ios-spring), background-color 0.2s var(--ios-ease), color 0.2s var(--ios-ease);
+}
+
+.mz37-bnav-btn:active {
+  transform: scale(0.95);
+}
+
+.mz37-bnav-btn.act {
+  background: color-mix(in srgb, var(--acc) 18%, var(--el));
+  border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--brd));
+  color: var(--txt);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--acc) 16%, transparent);
+}
+
+html.neon .m-btn.ok,
+html.neon .send,
+html.neon .tab.act {
+  color: #041019;
+  font-weight: 700;
+}
+
+html.light .btn,
+html.light .m-btn,
+html.light .box,
+html.light .mz37-contact-card {
+  box-shadow: 0 2px 10px rgba(17, 17, 20, 0.06);
+}
+
+
+/* ===== Crisp SVG Chat & UI Buttons (v3.7.3+) ===== */
+.mz-svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.btn .mz-svg {
+  width: 19px;
+  height: 19px;
+}
+
+.send .mz-svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mz37-bnav-btn .mz-svg {
+  width: 20px;
+  height: 20px;
+}
+
+.m-btn .mz-svg {
+  width: 16px;
+  height: 16px;
+}
+
+.star-btn .mz-svg {
+  width: 14px;
+  height: 14px;
+}
+
+.vox-play-btn .mz-svg {
+  width: 15px;
+  height: 15px;
+}
+
+.bar {
+  align-items: center;
+  gap: 5px;
+}
+
+.bar .btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  flex-shrink: 0;
+}
+
+.bar .send {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
